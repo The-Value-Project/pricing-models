@@ -10,6 +10,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Version
 
 ## [Unreleased]
 
+---
+
+## [2.0.0] — 2026-12-02
+
 ### Changed — `schemas/pricing_model.json`
 
 Not a breaking change: the set of valid `PricingModel` documents is unchanged.
@@ -27,9 +31,9 @@ Part of the planned 2.0.0 MAJOR release. A clean break, with no alias. See `spec
 - `README.md`, `spec/pricing-page-spec.md` (§4c is now "Commitment plans") and `spec/pricing-model-llm-reference.md` use the new name.
 - Source: CPMS v1.0 already uses `commitment_plans` in its merged-model proposal, and its mapping tables record the clash.
 
-### Changed (breaking) — schemas, in progress for 2.0.0
+### Changed (breaking) — schemas for 2.0.0
 
-`x-version` and `schema_version` move to 2.0.0 in the release commit. The full list of paths is in `spec/migration-2.0.0.md`. New fields are required, and are nullable where a value can be unknown.
+`x-version` and `schema_version` are 2.0.0. The full list of paths is in `spec/migration-2.0.0.md`. New fields are required, and are nullable where a value can be unknown.
 
 - All three schemas: `schema_version` (`const`), ids that match a kebab-case pattern, ISO 4217 currency codes.
 - `PricingModel`: identity fields (`model_id`, `vendor_name`, `effective_date`, `currency`); `position` for ordering; `comparison_grid` and `conformance_profile`; `default_for_tier_ids` on commitment plans; nullable `commitment_months`; `price.credit_type_id` and enforced pairing of price type with `tiers` or `breakpoints`; `credit_types[].overage_price`; `credit_packages[].rollover_percent`; `rounding.method`; `unknown` for grant `renewal_behavior`, `period` and `metric_type` and for package `rollover_policy`; `*_kind` fields on dependencies and relationships; a reference-only `$defs/referential_rules`.
@@ -38,7 +42,7 @@ Part of the planned 2.0.0 MAJOR release. A clean break, with no alias. See `spec
 - Deprecated, not removed: `discount_strategies[].input_keys`, `pricing_rules.calculation_order`, `billing.plan_id`. Each description says why and what replaces it.
 - Source: `$defs`, `position`, `commitment_months`, `default_for_tier_ids`, the grid, the conformance profile, the kind fields and the reference rules are from the merged-model proposal in CPMS v1.0, the Currv Pricing Model Schema, by Pricing I/O. The rest comes from the audit of the published files.
 
-### Added — `spec/pricing-calculation-spec.md` (draft, for 2.0.0)
+### Added — `spec/pricing-calculation-spec.md` (2.0.0)
 
 The normative calculation specification that the README, the CHANGELOG and `x-spec` had linked to since 1.0.0, and that had never been committed. It defines scope, conformance and equality, conventions (ids, percentages, empty arrays, no silent defaults), inputs, price primitives and bands, the nine phases, entitlements and overage, rounding, output rules, validation failure codes and warning types. It states every calculation decision made for 2.0.0. Annex D lists the places that go beyond those decisions, for review. `x-spec` in `pricing_model.json` and the README now point to it.
 
@@ -89,7 +93,7 @@ The 1.0.0 and 2.0.0 entries are history and are not rewritten. These statements 
 
 ---
 
-## [2.0.0] — 2026-05-20
+## [Page specification 2.0.0] — 2026-05-20
 
 ### Changed — `spec/pricing-page-spec.md` v2.0.0
 

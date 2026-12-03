@@ -4,7 +4,7 @@ license_url: "https://creativecommons.org/licenses/by/4.0/"
 license_full_text: "LICENSE-DOCS"
 copyright: "Copyright 2026 The Value Project (an initiative by ValueIQ — https://valueiq.ai)"
 version: "2.0.0"
-status: "Draft until the 2.0.0 release"
+status: "Implementation-Ready"
 targets_schema_version: "2.0.0"
 repo: "https://github.com/The-Value-Project/pricing-models"
 related_schema: "https://github.com/The-Value-Project/pricing-models/blob/main/schemas/pricing_model.json"
@@ -15,7 +15,7 @@ part_of: "The Value Project — https://github.com/The-Value-Project"
 
 # Pricing Calculation Specification
 
-**The Value Project — pricing-models standard. Specification 2.0.0 for schemas 2.0.0. Draft until the 2.0.0 release.**
+**The Value Project — pricing-models standard. Specification 2.0.0 for schemas 2.0.0.**
 
 This is the normative specification of the calculation that turns a `PricingModel` and a `DealConfiguration` into an `InvoiceStatement`. The schemas say what the documents look like. This document says what an engine does with them. The words MUST, MUST NOT and MAY are used in their usual normative sense.
 

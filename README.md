@@ -6,10 +6,10 @@ Part of [The Value Project](https://github.com/The-Value-Project) — open schem
 
 [![Schemas: Apache-2.0](https://img.shields.io/badge/schemas-Apache--2.0-blue)](LICENSE-CODE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC--BY--4.0-green)](LICENSE-DOCS)
-[![PricingModel](https://img.shields.io/badge/PricingModel-v1.0.0-brightgreen)](schemas/pricing_model.json)
-[![DealConfiguration](https://img.shields.io/badge/DealConfiguration-v1.0.0-brightgreen)](schemas/deal_configuration.json)
-[![InvoiceStatement](https://img.shields.io/badge/InvoiceStatement-v1.0.0-brightgreen)](schemas/invoice_statement.json)
-[![Spec](https://img.shields.io/badge/Spec-v2.0.0--draft-orange)](spec/pricing-calculation-spec.md)
+[![PricingModel](https://img.shields.io/badge/PricingModel-v2.0.0-brightgreen)](schemas/pricing_model.json)
+[![DealConfiguration](https://img.shields.io/badge/DealConfiguration-v2.0.0-brightgreen)](schemas/deal_configuration.json)
+[![InvoiceStatement](https://img.shields.io/badge/InvoiceStatement-v2.0.0-brightgreen)](schemas/invoice_statement.json)
+[![Spec](https://img.shields.io/badge/Spec-v2.0.0-brightgreen)](spec/pricing-calculation-spec.md)
 
 ---
 
@@ -19,9 +19,9 @@ This repository contains three interoperable JSON schemas and a full computation
 
 | Schema | File | Version | License | Role |
 |---|---|---|---|---|
-| `PricingModel` (PMS) | `schemas/pricing_model.json` | 1.0.0 | Apache-2.0 | What the vendor offers |
-| `DealConfiguration` | `schemas/deal_configuration.json` | 1.0.0 | Apache-2.0 | What the customer buys |
-| `InvoiceStatement` | `schemas/invoice_statement.json` | 1.0.0 | Apache-2.0 | What the customer owes |
+| `PricingModel` (PMS) | `schemas/pricing_model.json` | 2.0.0 | Apache-2.0 | What the vendor offers |
+| `DealConfiguration` | `schemas/deal_configuration.json` | 2.0.0 | Apache-2.0 | What the customer buys |
+| `InvoiceStatement` | `schemas/invoice_statement.json` | 2.0.0 | Apache-2.0 | What the customer owes |
 
 The [Pricing Calculation Specification](spec/pricing-calculation-spec.md) defines the 9-phase deterministic computation algorithm that transforms a PricingModel + DealConfiguration pair into an InvoiceStatement.
 
@@ -176,7 +176,7 @@ const ajv = new Ajv({
 
 `new Ajv({ strict: false })` also works, but it switches off every strict check, not only these two.
 
-The `$id` values point at pages on GitHub, not at addresses that return the raw schema, so a validator cannot fetch a schema from its `$id`. Fetch it from a raw URL instead, and register it under that URL, for example with `ajv.addSchema(schema, url)`, so that references inside it resolve. Pin a release tag in the URL, so that a later release cannot change what your validator sees: `https://raw.githubusercontent.com/The-Value-Project/pricing-models/<release-tag>/schemas/pricing_model.json`.
+The `$id` values point at pages on GitHub, not at addresses that return the raw schema, so a validator cannot fetch a schema from its `$id`. Fetch it from a raw URL instead, and register it under that URL, for example with `ajv.addSchema(schema, url)`, so that references inside it resolve. Pin a release tag in the URL (for example `v2.0.0`), so that a later release cannot change what your validator sees: `https://raw.githubusercontent.com/The-Value-Project/pricing-models/<release-tag>/schemas/pricing_model.json`.
 
 ---
 
@@ -242,7 +242,7 @@ The `products[].tiers[]` catalog in the PricingModel corresponds to `tiers_and_m
 
 ### `spec/pricing-calculation-spec.md` — [CC BY 4.0](LICENSE-DOCS)
 
-Normative calculation specification. Defines the scope, the 9-phase algorithm, price primitive semantics, discount strategy shapes, entitlement and overage calculation, rounding, output rules, and what makes two engines conformant. Draft until the 2.0.0 release.
+Normative calculation specification. Defines the scope, the 9-phase algorithm, price primitive semantics, discount strategy shapes, entitlement and overage calculation, rounding, output rules, and what makes two engines conformant.
 
 ### `spec/pricing-page-spec.md` — [CC BY 4.0](LICENSE-DOCS)
 
@@ -256,9 +256,9 @@ LLM interpreter instructions for the PricingModel JSON. Instructs frontier model
 
 ## Conformance Checklist
 
-- [ ] PricingModel instances validate against `schemas/pricing_model.json` (v1.0.0)
-- [ ] DealConfiguration instances validate against `schemas/deal_configuration.json` (v1.0.0)
-- [ ] InvoiceStatement instances validate against `schemas/invoice_statement.json` (v1.0.0)
+- [ ] PricingModel instances validate against `schemas/pricing_model.json` (v2.0.0)
+- [ ] DealConfiguration instances validate against `schemas/deal_configuration.json` (v2.0.0)
+- [ ] InvoiceStatement instances validate against `schemas/invoice_statement.json` (v2.0.0)
 - [ ] All price computations use only the 4 declared price primitives
 - [ ] No free-form price expressions exist in the engine
 - [ ] Join keys validated in Phase 0 before any computation
@@ -282,11 +282,11 @@ pricing-models/
 ├── CHANGELOG.md                           Version history (CC BY 4.0)
 ├── .github/workflows/check.yml            CI: schemas, vectors, worked example, second engine
 ├── schemas/
-│   ├── pricing_model.json                 PricingModel schema v1.0.0 (Apache-2.0)
-│   ├── deal_configuration.json            DealConfiguration schema v1.0.0 (Apache-2.0)
-│   └── invoice_statement.json             InvoiceStatement schema v1.0.0 (Apache-2.0)
+│   ├── pricing_model.json                 PricingModel schema v2.0.0 (Apache-2.0)
+│   ├── deal_configuration.json            DealConfiguration schema v2.0.0 (Apache-2.0)
+│   └── invoice_statement.json             InvoiceStatement schema v2.0.0 (Apache-2.0)
 ├── spec/
-│   ├── pricing-calculation-spec.md        Calculation specification v2.0.0 draft (CC BY 4.0)
+│   ├── pricing-calculation-spec.md        Calculation specification v2.0.0 (CC BY 4.0)
 │   ├── migration-2.0.0.md                 Migration guide, 1.x to 2.0.0 (CC BY 4.0)
 │   ├── pricing-page-spec.md               Pricing page specification v3.0.0 (CC BY 4.0)
 │   └── pricing-model-llm-reference.md     LLM interpreter reference v2.0.0 (CC BY 4.0)
@@ -303,10 +303,10 @@ pricing-models/
 
 | Schema / Document | Version | Targets schema version | Status |
 |---|---|---|---|
-| `PricingModel` | 1.0.0 | — | Implementation-Ready |
-| `DealConfiguration` | 1.0.0 | — | Implementation-Ready |
-| `InvoiceStatement` | 1.0.0 | — | Implementation-Ready |
-| Calculation specification (`spec/pricing-calculation-spec.md`) | 2.0.0 draft | 2.0.0 | Draft until the 2.0.0 release |
+| `PricingModel` | 2.0.0 | — | Implementation-Ready |
+| `DealConfiguration` | 2.0.0 | — | Implementation-Ready |
+| `InvoiceStatement` | 2.0.0 | — | Implementation-Ready |
+| Calculation specification (`spec/pricing-calculation-spec.md`) | 2.0.0 | 2.0.0 | Implementation-Ready |
 | Pricing page specification (`spec/pricing-page-spec.md`) | 3.0.0 | 2.0.0 | Implementation-Ready |
 | LLM interpreter reference (`spec/pricing-model-llm-reference.md`) | 2.0.0 | 2.0.0 | Implementation-Ready |
 

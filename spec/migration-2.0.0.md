@@ -2,7 +2,7 @@
 
 > License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Part of [The Value Project](https://github.com/The-Value-Project/pricing-models)
 
-**Status:** In progress. It lists every path that changes in the 2.0.0 schemas. It is complete when 2.0.0 is released.
+**Status:** Complete. It lists every path that changes in the 2.0.0 schemas.
 
 `GOVERNANCE.md` requires a migration guide for a MAJOR version. A document that conforms to 1.x does not conform to 2.0.0 until the changes below are made. Schemas read `schema_version: "2.0.0"` after the change.
 
